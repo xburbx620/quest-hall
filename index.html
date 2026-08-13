@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quest Hall — Video Classroom for Ages 7–12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <a class="skip" href="#app">Skip to lessons</a>
+
+  <header class="top">
+    <button class="brand" id="homeBtn" type="button">
+      <span class="mark" aria-hidden="true"></span>
+      <span>
+        <strong>Quest Hall</strong>
+        <em>Video classroom · ages 7–12</em>
+      </span>
+    </button>
+    <div class="top-progress" aria-live="polite">
+      <span id="overallLabel">0 of 180 complete</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" id="overallBar">
+        <span id="overallFill"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="player" id="player" hidden>
+    <div class="player-card">
+      <div class="player-bar">
+        <p class="kicker" id="playerKicker"></p>
+        <button class="close" id="closePlayer" type="button" onclick="closePlayer()">Close</button>
+      </div>
+      <div class="frame-wrap">
+        <iframe
+          id="ytFrame"
+          title="YouTube lesson"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="player-meta">
+        <div>
+          <h2 id="playerTitle"></h2>
+          <p id="playerByline"></p>
+        </div>
+        <label class="done-box big">
+          <input type="checkbox" id="playerDone" />
+          <span>I finished watching</span>
+        </label>
+      </div>
+      <button class="close-wide" id="closePlayerBottom" type="button" onclick="closePlayer()">Close video</button>
+    </div>
+  </div>
+
+  <footer class="note">
+    <p>
+      Lessons are embedded from YouTube. A grown-up should preview new videos, because ads and suggested clips can change.
+      Progress is saved on this device only.
+    </p>
+  </footer>
+
+  <script src="videos.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
